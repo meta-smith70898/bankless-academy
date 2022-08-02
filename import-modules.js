@@ -45,7 +45,7 @@ const download_image = (url, image_path) =>
     response.data.pipe(fs.createWriteStream(image_path))
   })
 
-const get_img = (imageLink, lesson_slug, image_name) => {
+const get_img = (imageLink, slug, image_name) => {
   const [file_name] = imageLink.split('?')
   const file_extension = file_name
     .match(/\.(png|svg|jpg|jpeg|webp)/)[1]
@@ -53,7 +53,7 @@ const get_img = (imageLink, lesson_slug, image_name) => {
   // console.log(file_extension)
   // create "unique" hash based on Notion imageLink (different when re-uploaded)
   const hash = crc32(file_name)
-  const image_dir = `/${PROJECT_DIR}module/${lesson_slug}`
+  const image_dir = `/${PROJECT_DIR}module/${slug}`
   const image_path = `${image_dir}${slugify(
     image_name
   )}-${hash}.${file_extension}`
