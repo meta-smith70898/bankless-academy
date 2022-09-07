@@ -2,13 +2,14 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 
 import { db, TABLES, getUserId } from 'utils/db'
+import { validateOnchainQuest } from 'utils/index'
 import { QUESTS, GENERIC_ERROR_MESSAGE } from 'constants/index'
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ): Promise<void> {
-  const { address, quest } = req.query
+  const { address, quest, tx } = req.query
   if (
     !address ||
     !quest ||
@@ -33,7 +34,19 @@ export default async function handler(
       if (questCompleted?.id) {
         return res.json({ status: 'Quest already completed' })
       } else {
-        // TODO: add backend quest verification
+        // Backend onchain quest verification
+        if (quest === 'DEXAggregators') {
+          if (!tx || typeof tx !== 'string') {
+            return res.json({ error: 'Missing transaction' })
+          }
+          const isOnchainQuestCompleted = await validateOnchainQuest(
+            quest,
+            address,
+            tx
+          )
+          if (!isOnchainQuestCompleted)
+            return res.json({ error: 'Onchain quest not completed' })
+        }
         const [createQuestCompleted] = await db(TABLES.quests).insert(
           { quest: quest, user_id: userId },
           ['id']
