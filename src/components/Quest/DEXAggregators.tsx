@@ -124,8 +124,8 @@ const DEXAggregators = (
             {isTransactionVerified === 'false' && tx && tx.length !== 0 && (
               <Box mb="4">
                 <b>Tip:</b> Make sure you paste the <b>swap</b> transaction hash
-                done on <b>Polygon network</b> and not the approval transaction
-                hash. Watch the video for more information.
+                done on <b>Polygon network</b> and not the token approval
+                transaction hash. Watch the video for more information.
               </Box>
             )}
             <Box mt="4">
