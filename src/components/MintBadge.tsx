@@ -17,31 +17,26 @@ import {
 } from '@chakra-ui/react'
 import axios from 'axios'
 import { useLocalStorage } from 'usehooks-ts'
-import { useAccount, useNetwork } from 'wagmi'
-import { switchNetwork, signTypedData } from '@wagmi/core'
+import { useAccount } from 'wagmi'
+import { signMessage, waitForTransaction } from '@wagmi/core'
 import { Gear, SealCheck } from '@phosphor-icons/react'
 
 import { useSmallScreen } from 'hooks/index'
 import Passport from 'components/Passport'
 import ExternalLink from 'components/ExternalLink'
-import { LESSONS } from 'constants/index'
+import { LESSONS, WALLET_SIGNATURE_MESSAGE } from 'constants/index'
 import {
-  MINTKUDOS_API,
-  MINTKUDOS_URL,
-  MINTKUDOS_DOMAIN_INFO,
-  MINTKUDOS_EXPLORER,
-  MINTKUDOS_CHAIN_ID,
-  MINTKUDOS_COMMUNITY_ID,
-} from 'constants/kudos'
-import { NETWORKS } from 'constants/networks'
+  BADGE_OPENSEA_URL,
+  BADGE_CHAIN_ID,
+  BADGE_EXPLORER,
+} from 'constants/badges'
 import { EMPTY_PASSPORT } from 'constants/passport'
-import { KudosType } from 'entities/kudos'
 import { theme } from 'theme/index'
 import { api } from 'utils'
 
-const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
-  const [isKudosMintedLS, setIsKudosMintedLS] = useLocalStorage(
-    `isKudosMinted-${kudosId}`,
+const MintBadge = ({ badgeId }: { badgeId: number }): React.ReactElement => {
+  const [isBadgeMintedLS, setIsBadgeMintedLS] = useLocalStorage(
+    `isBadgeMinted-${badgeId}`,
     false
   )
   const [status, setStatus] = useState('')
@@ -50,24 +45,15 @@ const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
     'passport',
     EMPTY_PASSPORT
   )
-  const [, setRefreshKudosLS] = useLocalStorage('refreshKudos', false)
+  const [, setRefreshBadgesLS] = useLocalStorage('refreshBadges', false)
 
-  const { address, connector } = useAccount()
-  const { chain } = useNetwork()
+  const { address } = useAccount()
   const toast = useToast()
   const [isSmallScreen] = useSmallScreen()
 
   const { isOpen, onOpen, onClose } = useDisclosure()
 
   // TODO: update toast https://chakra-ui.com/docs/components/toast/usage#updating-toasts
-
-  const PoweredByMintKudos = (
-    <Box display="flex" justifyContent="center" my={4}>
-      <ExternalLink href={`${MINTKUDOS_URL}`} alt="Powered by MintKudos">
-        <Image width="150px" src="/images/powered-by-MintKudos.svg" />
-      </ExternalLink>
-    </Box>
-  )
 
   async function checkPassport() {
     const result = await api('/api/passport', { address })
@@ -84,17 +70,16 @@ const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
     if (address) {
       if (!passportLS.verified) checkPassport()
       axios
-        .get(
-          `${MINTKUDOS_API}/v1/wallets/${address}/tokens?limit=100&communityId=${MINTKUDOS_COMMUNITY_ID}&claimStatus=claimed`
-        )
-        .then(function (res) {
-          const claimedKudos: KudosType = res.data?.data?.find(
-            (kudos: KudosType) => kudos?.kudosTokenId === kudosId
-          )
-          if (claimedKudos) {
-            setIsKudosMintedLS(true)
+        .get(`/api/badges/${address}`)
+        .then(function (userBadges) {
+          const badgeAlreadyClaimed: boolean =
+            userBadges?.data?.badgeTokenIds.find(
+              (badge: number) => badge === badgeId
+            ) || false
+          if (badgeAlreadyClaimed) {
+            setIsBadgeMintedLS(true)
           } else {
-            setIsKudosMintedLS(false)
+            setIsBadgeMintedLS(false)
           }
         })
         .catch(function (error) {
@@ -103,147 +88,150 @@ const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
     }
   }, [address])
 
-  const followOperation = async (location: string, iteration = 0) => {
-    try {
-      const result = await axios.get(location)
-      if (result.data?.status !== 'success') {
-        if (iteration === 0) {
-          toast.closeAll()
-          const txLink = `${MINTKUDOS_EXPLORER}tx/${result.data.txHash}`
-          toast({
-            description: (
-              <>
-                <Box>
-                  <Box display="flex">
-                    <Box mr="4">
-                      <Gear width="40px" height="auto" />
-                    </Box>
-                    <Box flexDirection="column">
-                      <Box>Minting in progress:</Box>
-                      <ExternalLink href={txLink} alt="Transaction in progress">
-                        {isSmallScreen
-                          ? `${txLink.substring(0, 40)}...`
-                          : txLink}
-                      </ExternalLink>
-                    </Box>
-                  </Box>
-                </Box>
-                {PoweredByMintKudos}
-              </>
-            ),
-            status: 'warning',
-            duration: null,
-            isClosable: true,
-          })
-        }
-        // wait 1 sec
-        await new Promise((resolve) => setTimeout(resolve, 1000))
-        await followOperation(location, iteration + 1)
-      } else {
-        console.log('done!')
-      }
-      console.log(result.data?.status)
-    } catch (error) {
-      // TODO: add error feedback
-      console.error(error)
-    }
-  }
-
-  const mintKudos = async () => {
+  const mintBadge = async () => {
     if (status !== '') return
     setStatus('Minting in progress ...')
     // TODO: add 1 min timeout
-    if (![1, 10, 137].includes(chain?.id)) {
-      const network = Object.values(NETWORKS).find(
-        (network) => network.chainId === MINTKUDOS_CHAIN_ID
-      )
-      toast.closeAll()
-      if (connector?.name !== 'MetaMask') {
-        toast({
-          title: 'Wrong network',
-          description: `Switch network to ${network.name} in order to mint your badge.`,
-          status: 'warning',
-          duration: null,
-          isClosable: true,
-        })
-      }
-      try {
-        await switchNetwork({ chainId: MINTKUDOS_CHAIN_ID })
-      } catch (error) {
-        setStatus('')
-      }
-    }
-
-    const receiverTypes = {
-      CommunityAdminAirdropReceiverConsent: [
-        { name: 'tokenId', type: 'uint256' },
-      ],
-    }
-
-    // The data to sign
-    const value = {
-      tokenId: kudosId,
-    }
 
     try {
-      const domain = MINTKUDOS_DOMAIN_INFO
-      domain.chainId = chain?.id
-      const signature = await signTypedData({
-        domain,
-        types: receiverTypes,
-        value,
+      const signature = await signMessage({
+        message: WALLET_SIGNATURE_MESSAGE,
       })
-      // console.log('signature', signature)
       const bodyParameters = {
         address,
-        kudosId,
-        signature,
-        chainId: chain?.id,
-        message: value,
+        badgeId,
+        signature: signature,
       }
       setIsMintingInProgress(true)
-      const result = await api('/api/mint-kudos', bodyParameters)
-      if (result && result.status === 200 && result.data.location) {
-        await followOperation(result.data.location)
-        setRefreshKudosLS(true)
-        setIsKudosMintedLS(true)
+      toast.closeAll()
+      toast({
+        description: (
+          <>
+            <Box>
+              <Box display="flex">
+                <Box mr="4">
+                  <Gear width="40px" height="auto" />
+                </Box>
+                <Box flexDirection="column">
+                  <Box>Generating lesson badge ...</Box>
+                </Box>
+              </Box>
+            </Box>
+          </>
+        ),
+        status: 'warning',
+        duration: null,
+        isClosable: true,
+      })
+      const result = await api('/api/mint-badge', bodyParameters)
+      let transactionComfirmed
+      if (result && result.status === 200 && result.data.transactionHash) {
+        console.log(result.data.transactionHash)
+        const txLink = `${BADGE_EXPLORER}tx/${result.data.transactionHash}`
         toast.closeAll()
-        // TODO: add 🎊
-        // TODO: refresh list of Kudos in the wallet
         toast({
           description: (
             <>
               <Box>
                 <Box display="flex">
                   <Box mr="4">
-                    <SealCheck width="40px" height="auto" />
+                    <Gear width="40px" height="auto" />
                   </Box>
-                  <Box flexDirection="column" alignSelf="center">
-                    <Box>Badge successfully minted!</Box>
+                  <Box flexDirection="column">
+                    <Box>Minting in progress ...</Box>
+                    <ExternalLink
+                      underline="true"
+                      href={txLink}
+                      alt="Transaction in progress"
+                    >
+                      {`${txLink.substring(0, 50)}...`}
+                    </ExternalLink>
                   </Box>
                 </Box>
               </Box>
-              {PoweredByMintKudos}
             </>
           ),
-          status: 'success',
-          duration: 10000,
+          status: 'warning',
+          duration: null,
           isClosable: true,
         })
-        setStatus('')
-        setIsMintingInProgress(false)
-      } else {
+        transactionComfirmed = await waitForTransaction({
+          chainId: BADGE_CHAIN_ID,
+          hash: result.data.transactionHash,
+          timeout: 60_000, // 60 seconds
+        })
+        console.log(transactionComfirmed)
+        if (transactionComfirmed.status === 'success') {
+          const openSeaLink = `${BADGE_OPENSEA_URL}${badgeId}`
+          // Refresh list of Badges in the wallet
+          setRefreshBadgesLS(true)
+          setIsBadgeMintedLS(true)
+          toast.closeAll()
+          // TODO: add 🎊
+          toast({
+            description: (
+              <>
+                <Box>
+                  <Box display="flex">
+                    <Box mr="4">
+                      <SealCheck width="40px" height="auto" />
+                    </Box>
+                    <Box flexDirection="column" alignSelf="center">
+                      <Box>Badge successfully minted!</Box>
+                      <ExternalLink
+                        underline="true"
+                        href={openSeaLink}
+                        alt="Lesson badge"
+                      >
+                        {`${openSeaLink.substring(0, 50)}...`}
+                      </ExternalLink>
+                    </Box>
+                  </Box>
+                </Box>
+              </>
+            ),
+            status: 'success',
+            duration: 10000,
+            isClosable: true,
+          })
+          setStatus('')
+          setIsMintingInProgress(false)
+        }
+      }
+      // something went wrong while minting
+      if (
+        result?.status !== 200 ||
+        transactionComfirmed?.status !== 'success'
+      ) {
         setStatus('')
         setIsMintingInProgress(false)
         toast.closeAll()
+        const txLink = `${BADGE_EXPLORER}tx/${result.data.transactionHash}`
         toast({
-          title: '⚠️ Problem while minting, try again tomorrow.',
+          title: result.data.transactionHash
+            ? result.data.status
+            : '⚠️ Problem while minting, try again later.',
           description: (
             <>
-              {`${result.data.status || result.data.error || ''} | `}
-              <ExternalLink href="/faq#d1a7f6dda4334a7ba73ee8b3a18a60ad">
-                Learn more
-              </ExternalLink>
+              {result.data.transactionHash ? (
+                <ExternalLink
+                  underline="true"
+                  href={txLink}
+                  alt="Transaction in progress"
+                >
+                  {`${txLink.substring(0, 50)}...`}
+                </ExternalLink>
+              ) : (
+                <>
+                  {`${result.data.status || result.data.error || ''} | `}
+                  <ExternalLink
+                    underline="true"
+                    href="/faq#d1a7f6dda4334a7ba73ee8b3a18a60ad"
+                  >
+                    Learn more
+                  </ExternalLink>
+                </>
+              )}
             </>
           ),
           status: 'error',
@@ -314,7 +302,10 @@ const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
                     <Box flexDirection="column" alignSelf="center">
                       <Box fontWeight="bold">Gitcoin Passport not set up.</Box>
                       <Box mt="4">
-                        <ExternalLink href="/faq#ea6ae6bd9ca645498c15cc611bc181c0">
+                        <ExternalLink
+                          underline="true"
+                          href="/faq#ea6ae6bd9ca645498c15cc611bc181c0"
+                        >
                           Follow these steps and try again
                         </ExternalLink>
                       </Box>
@@ -373,7 +364,7 @@ const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
     </Modal>
   )
 
-  const lesson = LESSONS.find((lesson) => lesson.kudosId === kudosId)
+  const lesson = LESSONS.find((lesson) => lesson.badgeId === badgeId)
   return (
     <>
       <Button
@@ -382,9 +373,9 @@ const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
         borderBottomRadius="0"
         isLoading={isMintingInProgress}
         loadingText="Minting Badge ..."
-        cursor={isKudosMintedLS ? 'auto' : 'pointer'}
+        cursor={isBadgeMintedLS ? 'auto' : 'pointer'}
         onClick={() => {
-          passportLS?.verified ? mintKudos() : onOpen()
+          passportLS?.verified ? mintBadge() : onOpen()
         }}
       >
         Mint Badge
@@ -397,13 +388,13 @@ const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
     <Box>
       <Heading as="h2" size="xl" textAlign="center">
         <span style={{ color: theme.colors.secondary }}>{lesson.name}</span>
-        {` badge ${isKudosMintedLS ? 'claimed' : 'available'}!`}
+        {` badge ${isBadgeMintedLS ? 'claimed' : 'available'}!`}
       </Heading>
-      {isKudosMintedLS ? null : passportLS?.verified && !isOpen ? (
+      {isBadgeMintedLS ? null : passportLS?.verified && !isOpen ? (
         <Box textAlign="center">
           <Button
             colorScheme={'green'}
-            onClick={mintKudos}
+            onClick={mintBadge}
             variant="primary"
             isLoading={isMintingInProgress}
             loadingText={status}
@@ -436,4 +427,4 @@ const MintKudos = ({ kudosId }: { kudosId: number }): React.ReactElement => {
   )
 }
 
-export default MintKudos
+export default MintBadge
