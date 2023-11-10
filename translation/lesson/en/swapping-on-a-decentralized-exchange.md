@@ -1,10 +1,10 @@
 ---
-TITLE: How to Swap on a Decentralized Exchange
+TITLE: Swapping on a Decentralized Exchange
 DESCRIPTION: Begin your journey into DeFi with this Decentralized Exchange walkthrough.
 LANGUAGE: English
 WRITERS: 
 TRANSLATORS: X
-LINK: https://app.banklessacademy.com/lessons/how-to-swap-on-a-decentralized-exchange
+LINK: https://app.banklessacademy.com/lessons/swapping-on-a-decentralized-exchange
 FORMAT: HANDBOOK
 ---
 
@@ -44,7 +44,7 @@ In this handbook entry, we will cover how to use your self-custody wallet to int
 
 Selecting an affordable and safe platform is the first step in performing a token swap. In this walkthrough we will be using Velodrome, the most popular DEX on the Optimism network (at time of writing). As you become more confident in blockchain navigation, you’ll learn how to evaluate other exchanges and find the best fit for your needs. Our [Decentralized Exchanges](https://app.banklessacademy.com/lessons/decentralized-exchanges) lesson includes a comprehensive list of qualities to look out for.
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-a5b39b1d.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-a5b39b1d.png)
 
 DEXs are a great start to your web3 journey because most dApps follow a user interface layout similar to DEXs, and use similar interactions with your self-custody wallet.
 
@@ -64,31 +64,31 @@ If you are on desktop, connect with your browser wallet.
 
 If you are on mobile, you will be prompted to use WalletConnect — the web3 standard for connecting mobile wallets to dApps.
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-1d7c44d3.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-1d7c44d3.png)
 
 **3\. Approve the connection:**
 
 Select ‘Connect’ in your wallet application to confirm the site connection. This allows the dApp to see your wallet address and token balances. You haven’t granted any other permissions yet.
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-6ecdef56.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-6ecdef56.png)
 
 **4\. Check and sign the terms of service (if you accept):**
 
 Many dApps will ask you to sign a message to confirm you have read their terms and conditions. Signing messages doesn’t cost gas, and doesn’t store any information on the blockchain. If you agree with the terms, you can sign the message.
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-e3f7c7e8.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-e3f7c7e8.png)
 
 **5\. Switch to the right network:**
 
 For this walkthrough, make sure your wallet is set to the Optimism network.
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-8d15c6f6.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-8d15c6f6.png)
 
 **6\. Customize your swap:**
 
 It’s time to select your desired input and output tokens. In this example, we will be swapping ETH for OP — but you can swap whatever tokens you like!
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-7b117655.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-7b117655.png)
 
 **7\. Approve token permissions:**
 
@@ -98,7 +98,7 @@ You will be prompted to set and approve permission for Velodrome to access your 
 
 Once you’re happy with your swap quote and settings, you can begin the swap. This step includes confirming on the dApp, and again in your wallet.
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-89f87156.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-89f87156.png)
 
 **9\. Check your balance:**
 
@@ -106,33 +106,43 @@ Your transaction should take around 40 seconds to confirm, after which you will 
 
 *Optimism token contract address: 0x4200000000000000000000000000000000000042*
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-c8b8abcc.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-c8b8abcc.png)
 
 **10\. Fetch your transaction hash:**
 
 To complete the quest for our [Decentralized Exchanges](https://app.banklessacademy.com/lessons/decentralized-exchanges) lesson, you’ll need the ***transaction hash of the swap*** (not to be confused with the hash from your token permission transaction, or your wallet address). A block explorer link will usually appear on the DEX interface, letting you view the confirmed transaction details.. If you missed it, or it’s missing, you’ll find another link in your wallet activity log — tied directly to your trade.
 
-![](https://app.banklessacademy.com/images/how-to-swap-on-a-decentralized-exchange/image-bcfdf0ee.png)
+![](https://app.banklessacademy.com/images/swapping-on-a-decentralized-exchange/image-bcfdf0ee.png)
+
+
+---
+
+It’s time to explore the world of decentralized trading! We hope you’ve enjoyed this entry in the Explorer’s Handbook: ‘Swapping on a Decentralized Exchange’.
+
+Don’t forget to collect this entry if you want to own a copy for easy reference on your travels, or to support future content at Bankless Academy. Safe travels, Explorer!
+
+
+---
 
 ## Frequently Asked Questions
 
-* *Why does my price quote change a few times every minute?*
+### Why does my price quote change a few times every minute?
 
 Price quotes are typically calculated at the time you enter your desired swap into the DEX interface. As time goes by, other users are making swaps and affecting token supply on the exchange. The DEX will regularly refresh your quote to stay up to date.
 
-* *How long does it take for a token swap to execute?*
+### How long does it take for a token swap to execute?
 
 The answer depends on a variety of factors, primarily the block speed of the blockchain and how much you underpay or overpay the gas fee. DEX transactions submitted to Ethereum Mainnet typically take between 15 seconds and a couple of minutes to be confirmed. Layer 2 transactions are usually faster!
 
-* *Why did my transaction fail?*
+### Why did my transaction fail?
 
 There are a number of reasons why a transaction could fail: insufficient funds to pay gas, gas limit set too low, or slippage set too low. The best way to begin troubleshooting is to look for User Interface error messages. You can also view your transaction on a block explorer, like [Etherscan](https://optimistic.etherscan.io/), to check if there are any on-chain error messages. We’ll cover more troubleshooting specifics in future content!
 
-* *Can I change or remove token permissions?*
+### Can I change or remove token permissions?
 
 Granting token permissions to a smart contract can leave our wallet vulnerable to unwanted future interactions, in the case of a smart contract hack. It is possible to change or remove token permissions using apps like [Revoke.cash](https://revoke.cash/). As adjusting permissions costs gas, this precaution can quickly become expensive. This is one of the reasons why many users store their digital assets in one wallet (cold wallet), while interacting with dApps on another (trading wallet). Users transfer assets between them only as necessary.
 
-* *Why is the token I'm looking for not available to swap?*
+### Why is the token I'm looking for not available to swap?
 
 If your token isn’t listed by default, you’ll have to paste the token contract address into the list. To find the token contract address, check <https://www.coingecko.com/> or the official project website.
 
@@ -148,3 +158,7 @@ If your token isn’t listed by default, you’ll have to paste the token contra
 **Editor**
 
 **[Trewkat](https://twitter.com/trewkat)** is a writer and editor at BanklessDAO. She’s interested in learning as much as possible about crypto and NFTs, with a particular focus on how best to communicate this knowledge to others.
+
+**Patron**
+
+This unsponsored article is part of your free Bankless Academy education. Collect the article to support future content!

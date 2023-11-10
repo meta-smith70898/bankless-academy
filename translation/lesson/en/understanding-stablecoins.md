@@ -1,10 +1,10 @@
 ---
-TITLE: The Stablecoin Guide
-DESCRIPTION: Use dollars, euros, and more on the blockchain — made possible by stablecoin technology!
+TITLE: Understanding Stablecoins
+DESCRIPTION: Use dollars, euros, and more on the blockchain.
 LANGUAGE: English
 WRITERS: 
 TRANSLATORS: X
-LINK: https://app.banklessacademy.com/lessons/the-stablecoin-guide
+LINK: https://app.banklessacademy.com/lessons/understanding-stablecoins
 FORMAT: HANDBOOK
 ---
 
@@ -40,7 +40,7 @@ ________________________________________________________________________________
 
 Stablecoins have become a cornerstone of the DeFi ecosystem, reaching over $140 billion USD in supply value at their 2022 peak. Stablecoins settled over $7 trillion in transaction value that year — that’s \~0.3% of global USD settlement in 2022.
 
-![](https://app.banklessacademy.com/images/the-stablecoin-guide/image-0c080b13.png)
+![](https://app.banklessacademy.com/images/understanding-stablecoins/image-0c080b13.png)
 
 Here’s why they’re in demand:
 
@@ -84,7 +84,7 @@ Crypto-collateralized stablecoins are a more transparent, decentralized option �
 
 The most notable example in this category is MakerDAO’s Dai (DAI).
 
-![DAI collateralization breakdown (June 2023) Source: https://makerburn.com/#/rundown](https://app.banklessacademy.com/images/the-stablecoin-guide/image-573e657a.png)
+![DAI collateralization breakdown (June 2023) Source: https://makerburn.com/#/rundown](https://app.banklessacademy.com/images/understanding-stablecoins/image-573e657a.png)
 
 Considerations:
 
@@ -102,7 +102,7 @@ As algorithmic stablecoins have the fewest external dependencies, and no adminis
 
 Notable examples include Liquity (LUSD) and Frax (FRAX).
 
-![](https://app.banklessacademy.com/images/the-stablecoin-guide/image-4f6e4c7f.png)
+![](https://app.banklessacademy.com/images/understanding-stablecoins/image-4f6e4c7f.png)
 
 Considerations:
 
@@ -139,6 +139,16 @@ Here’s a quick refresher on each category:
 As always, the best way to learn about something is to try it. You might even decide to hold a variety of stablecoins.
 
 And remember, not all stablecoins in each category are created equal! Do your own research before interacting with any new token.
+
+
+---
+
+We hope you’ve enjoyed this entry in the Explorer’s Handbook: ‘The Stablecoin Guide’.
+
+Don’t forget to collect this entry if you want to own a copy for easy reference on your travels, or to support future content at Bankless Academy. Safe travels, Explorer!
+
+
+---
 
 ## Frequently Asked Questions
 
@@ -183,6 +193,6 @@ Some fiat-backed stablecoin issuers, like USDC, offer 1:1 redemption from their 
 
 **[Trewkat](https://twitter.com/trewkat)** is a writer and editor at BanklessDAO. She’s interested in learning about crypto and NFTs, with a particular focus on how best to communicate this knowledge to others.
 
-**Sponsor**
+**Patron**
 
-This unsponsored article is part of Bankless Academy’s goal to provide free web3 education for all.
+This unsponsored article is part of your free Bankless Academy education. Collect the article to support future content!
